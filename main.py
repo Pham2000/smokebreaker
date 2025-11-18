@@ -51,8 +51,6 @@ def play():
     black = (0,0,0)
     grey = (128,128,128)
 
-    clock=pygame.time.Clock()
-
     particles = []
     for part in range(300):
         if part % 2 > 0: col = black
@@ -85,7 +83,8 @@ def play():
                         pygame.draw.circle(WIN, p.col, (p.x, p.y), 2)
 
         pygame.display.update()
-
+    
+    
 def main():
     run = True
 
@@ -109,7 +108,8 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 run = False
-                break
+                pygame.quit()
+                sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if PLAY_BUTTON.checkForInput(MENU_MOUSE_POS):
                     play()
